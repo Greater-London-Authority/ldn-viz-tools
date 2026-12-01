@@ -1,5 +1,11 @@
 # ldn-viz-tools-ui
 
+## 26.1.1
+
+### Patch Changes
+
+- d5065b6: CHANGED: adjust line heights and alignment of metric
+
 ## 26.1.0
 
 ### Minor Changes
