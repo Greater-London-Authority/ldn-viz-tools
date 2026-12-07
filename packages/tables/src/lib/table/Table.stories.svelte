@@ -379,13 +379,7 @@
 <!-- The `afterTable` snippet appears below the page-number buttons. Here it holds radio buttons that set the number of rows per page. -->
 <Story name="Content after table">
 	{#snippet template()}
-		<Table
-			{data}
-			{tableSpec}
-			paginate
-			pageSize={afterTablePageSize}
-			bind:page={afterTablePage}
-		>
+		<Table {data} {tableSpec} paginate pageSize={afterTablePageSize} bind:page={afterTablePage}>
 			{#snippet afterTable()}
 				<RadioButtonGroup
 					label="Rows per page"
