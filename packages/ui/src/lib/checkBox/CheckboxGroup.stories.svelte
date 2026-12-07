@@ -114,6 +114,35 @@
 	{/snippet}
 </Story>
 
+<Story name="Horizontal">
+	{#snippet template(args)}
+		<CheckboxGroup
+			{...args}
+			bind:selectedOptions
+			label="Transport method"
+			orientation="horizontal"
+		/>
+		<p class="mt-4 text-color-text-muted">
+			selectedOptions: {JSON.stringify(selectedOptions)}
+		</p>
+	{/snippet}
+</Story>
+
+<Story name="Horizontal without Select all">
+	{#snippet template(args)}
+		<CheckboxGroup
+			{...args}
+			bind:selectedOptions
+			label="Transport method"
+			orientation="horizontal"
+			hideSelectAll
+		/>
+		<p class="mt-4 text-color-text-muted">
+			selectedOptions: {JSON.stringify(selectedOptions)}
+		</p>
+	{/snippet}
+</Story>
+
 <Story name="Externally updated">
 	{#snippet template(args)}
 		<Button onclick={() => (selectedOptions = ['bus', 'train'])}>Select bus and train!</Button>
