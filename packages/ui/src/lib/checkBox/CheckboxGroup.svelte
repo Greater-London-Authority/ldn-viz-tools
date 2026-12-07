@@ -45,6 +45,12 @@
 		hideSelectAll?: boolean;
 
 		/**
+		 * If `vertical`, the checkboxes are displayed in a column. If `horizontal`, they are displayed in a row that wraps onto new lines when there is not enough space.
+		 * The "Select all" control is always displayed on its own line above the other checkboxes.
+		 */
+		orientation?: 'vertical' | 'horizontal';
+
+		/**
 		 * Accessible name of group to be read by screen reader.
 		 */
 		ariaLabel?: string;
@@ -67,6 +73,7 @@
 		options = [],
 		selectedOptions = $bindable([]),
 		hideSelectAll = false,
+		orientation = 'vertical',
 		customOverlay = undefined,
 		onChange = () => {}
 	}: CheckboxGroupProps = $props();
@@ -157,7 +164,12 @@
 			/>
 		{/if}
 
-		<ul class={`flex flex-col space-y-1 ${hideSelectAll ? '' : 'pl-5'}`}>
+		<ul
+			class={[
+				orientation === 'vertical' ? 'flex flex-col space-y-1' : 'flex flex-wrap gap-x-3 gap-y-1',
+				!hideSelectAll && 'pl-5'
+			]}
+		>
 			{#each options as option (option.id)}
 				<li>
 					<Checkbox
