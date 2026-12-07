@@ -120,6 +120,10 @@
 		 */
 		fixedTableWidth?: number | undefined;
 		beforeTable?: import('svelte').Snippet;
+		/**
+		 * Content to be inserted after the table, below the page-number buttons.
+		 */
+		afterTable?: import('svelte').Snippet;
 	}
 
 	let {
@@ -148,7 +152,8 @@
 		allowSorting = false,
 		columnMapping = undefined,
 		fixedTableWidth = undefined,
-		beforeTable
+		beforeTable,
+		afterTable
 	}: Props = $props();
 
 	// The title can hold HTML, so take its text for the name
@@ -297,6 +302,8 @@
 						<PaginationControls {pageSize} numRows={data.length} bind:page />
 					{/if}
 				</div>
+
+				{@render afterTable?.()}
 			{/snippet}
 
 			{#snippet numRowsControlSlot()}

@@ -13,7 +13,7 @@
 
 <script lang="ts">
 	import type { ColSpec } from '$lib/core/lib/types';
-	import { Button, Input, theme } from '@ldn-viz/ui';
+	import { Button, Input, RadioButtonGroup, theme } from '@ldn-viz/ui';
 
 	const data = [
 		{ id: 1, first_name: 'Marilyn', last_name: 'Monroe', pet: 'dog' },
@@ -254,6 +254,20 @@
 	};
 
 	let selectedPet: undefined | string = $state(undefined);
+
+	let afterTablePageSize = $state(5);
+	let afterTablePage = $state(1);
+
+	// Return to the first page when the page size changes, so the current page is never past the last one
+	const pageSizeBinding = {
+		get value() {
+			return String(afterTablePageSize);
+		},
+		set value(val: string | undefined) {
+			afterTablePageSize = Number(val) || 5;
+			afterTablePage = 1;
+		}
+	};
 </script>
 
 <Story name="Default">
@@ -359,6 +373,33 @@
 <Story name="Paginated - page size control">
 	{#snippet template()}
 		<Table {data} {tableSpec} paginate allowPageSizeChanges />
+	{/snippet}
+</Story>
+
+<!-- The `afterTable` snippet appears below the page-number buttons. Here it holds radio buttons that set the number of rows per page. -->
+<Story name="Content after table">
+	{#snippet template()}
+		<Table
+			{data}
+			{tableSpec}
+			paginate
+			pageSize={afterTablePageSize}
+			bind:page={afterTablePage}
+		>
+			{#snippet afterTable()}
+				<RadioButtonGroup
+					label="Rows per page"
+					name="rows-per-page"
+					orientation="horizontal"
+					allowClear={false}
+					options={[
+						{ id: '5', label: '5' },
+						{ id: '10', label: '10' }
+					]}
+					bind:selectedId={pageSizeBinding.value}
+				/>
+			{/snippet}
+		</Table>
 	{/snippet}
 </Story>
 
