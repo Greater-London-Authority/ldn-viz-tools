@@ -86,7 +86,7 @@ export type ColSpec = {
 	alignHeader?: 'left' | 'right' | 'center';
 	superscriptText?: string;
 	hintText?: string;
-	hintComponent?: Component;
+	hintComponent?: Component<any>;
 	hintType?: 'tooltip' | 'popover' | 'modal';
 
 	groups?: {
@@ -100,24 +100,24 @@ export type ColSpec = {
 	href?: (row: DataRow) => string;
 
 	cell?: {
-		renderer?: string | Component;
-		axisRenderer?: string | Component;
+		renderer?: string | Component<any>;
+		axisRenderer?: string | Component<any>;
 		contextFields?: string[];
 		[other: string]: unknown;
 	};
 
 	group?: {
-		renderer?: string | Component;
+		renderer?: string | Component<any>;
 		[other: string]: unknown;
 	};
 
 	column?: {
-		renderer?: string | Component;
+		renderer?: string | Component<any>;
 		[other: string]: unknown;
 	};
 
 	header?: {
-		renderer?: string | Component;
+		renderer?: string | Component<any>;
 		[other: string]: unknown;
 	};
 };
@@ -127,21 +127,21 @@ export type ColSpec = {
  */
 export type ResolvedColSpec = Omit<ColSpec, 'cell' | 'group' | 'column' | 'header'> & {
 	cell?: {
-		renderer?: Component;
-		axisRenderer?: Component;
+		renderer?: Component<any>;
+		axisRenderer?: Component<any>;
 		contextFields?: string[];
 		[other: string]: unknown;
 	};
 	group?: {
-		renderer?: Component;
+		renderer?: Component<any>;
 		[other: string]: unknown;
 	};
 	column?: {
-		renderer?: Component;
+		renderer?: Component<any>;
 		[other: string]: unknown;
 	};
 	header?: {
-		renderer?: Component;
+		renderer?: Component<any>;
 		[other: string]: unknown;
 	};
 };
