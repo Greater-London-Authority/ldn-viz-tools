@@ -170,7 +170,7 @@
 		<ul
 			class={[
 				orientation === 'vertical' ? 'flex flex-col space-y-1' : 'flex flex-wrap gap-x-3 gap-y-1',
-				!hideSelectAll && 'pl-5'
+				!hideSelectAll && orientation === 'vertical' && 'pl-5'
 			]}
 		>
 			{#each options as option (option.id)}
