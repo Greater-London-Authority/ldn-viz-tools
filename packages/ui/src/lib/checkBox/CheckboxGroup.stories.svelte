@@ -114,6 +114,10 @@
 	{/snippet}
 </Story>
 
+<!--
+ You should generally use the default `vertical` orientation, but there is also an alternative `horizontal` orientation
+ that is intended for specific uses such as a row of filter controls (not for use in forms).
+-->
 <Story name="Horizontal">
 	{#snippet template(args)}
 		<CheckboxGroup

@@ -6,8 +6,8 @@
 	 * @component
 	 */
 
-	import type { InputProps } from '../input/types';
 	import InputWrapper from '../input/InputWrapper.svelte';
+	import type { InputProps } from '../input/types';
 	import { randomId } from '../utils/randomId';
 	import Checkbox from './Checkbox.svelte';
 
@@ -47,6 +47,9 @@
 		/**
 		 * If `vertical`, the checkboxes are displayed in a column. If `horizontal`, they are displayed in a row that wraps onto new lines when there is not enough space.
 		 * The "Select all" control is always displayed on its own line above the other checkboxes.
+		 * In a column, the other checkboxes are indented under it; in a row, they are aligned with it.
+		 * You should generally use the `vertical` orientation;
+		 * the `horizontal` orientation is intended for specific uses such as a row of filter controls (not for use in forms).
 		 */
 		orientation?: 'vertical' | 'horizontal';
 
