@@ -5,6 +5,7 @@
 	import LogoCIU from './LogoCIU.svelte';
 	import LogoLOTI from './LogoLOTI.svelte';
 	import LogoMayor from './LogoMayor.svelte';
+	import LogoMayorNew from './LogoMayorNew.svelte';
 
 	const { Story } = defineMeta({
 		title: 'Ui/Components/Logos',
@@ -13,10 +14,18 @@
 	});
 </script>
 
-<Story name="Mayor of London">
+<Story name="Mayor of London (old)">
 	{#snippet template()}
 		<div class="text-color-text">
 			<LogoMayor class="w-40" />
+		</div>
+	{/snippet}
+</Story>
+
+<Story name="Mayor of London (new)">
+	{#snippet template()}
+		<div class="text-color-text">
+			<LogoMayorNew class="w-40" />
 		</div>
 	{/snippet}
 </Story>
