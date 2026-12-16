@@ -4,6 +4,7 @@ import {
 	collectReferences,
 	isToken,
 	normaliseTokens,
+	PROJECT_THEME_PREFIXES,
 	resolvePath,
 	tokenName
 } from './normalise.js';
@@ -18,6 +19,9 @@ const allTokens = (node, path = []) =>
 		: Object.entries(node).flatMap(([key, child]) => allTokens(child, [...path, key]));
 
 const tokens = allTokens(tree);
+
+const isThemeMode = (mode) =>
+	PROJECT_THEME_PREFIXES.some((prefix) => mode.startsWith(`${prefix}-`));
 
 const CATEGORIES = [
 	'color',
@@ -47,33 +51,28 @@ describe('normaliseTokens', () => {
 	});
 
 	it('drops project theme modes and keeps their static colours', () => {
-		const withTheme = structuredClone(raw);
-		const black = {
-			type: 'color',
-			value: '{primitive.light-mode.color.mol.black}',
-			description: 'Mayor of London Black, the same in every mode.'
-		};
-		withTheme.primitive.color.mol = { black: { type: 'color', value: '#141414ff' } };
-		for (const mode of ['light-mode', 'dark-mode']) {
-			withTheme['semantic-color'][mode].static.mol = { black: structuredClone(black) };
+		const withoutThemes = structuredClone(raw);
+		for (const collection of ['semantic-color', 'semantic-typography']) {
+			for (const mode of Object.keys(withoutThemes[collection])) {
+				if (isThemeMode(mode)) delete withoutThemes[collection][mode];
+			}
 		}
-		withTheme['semantic-color']['mol-light'] = structuredClone(
-			withTheme['semantic-color']['light-mode']
-		);
-		withTheme['semantic-color']['mol-dark'] = structuredClone(
-			withTheme['semantic-color']['dark-mode']
-		);
-		withTheme['semantic-typography']['mol-xl'] = structuredClone(raw['semantic-typography'].xl);
+		const paths = (list) => list.map((token) => token.path.join('.'));
+		expect(paths(allTokens(normaliseTokens(withoutThemes)))).toEqual(paths(tokens));
+		expect(Object.keys(tree.typography).filter(isThemeMode)).toEqual([]);
 
-		const themed = normaliseTokens(withTheme);
-		expect(Object.keys(themed.color).sort()).toEqual(['dark-mode', 'light-mode']);
-		expect(Object.keys(themed.typography)).toEqual(Object.keys(tree.typography));
-		expect(themed.color['light-mode'].static.mol.black.value).toBe('{primitive.color.mol.black}');
-		expect(isToken(resolvePath(themed, 'primitive.color.mol.black'))).toBe(true);
-		expect(tokenName({ path: ['color', 'dark-mode', 'static', 'mol', 'black'] })).toBe(
-			'color-static-mol-black'
+		const statics = tokens.filter(
+			(token) =>
+				token.path[0] === 'color' &&
+				token.path[2] === 'static' &&
+				PROJECT_THEME_PREFIXES.includes(token.path[3])
 		);
-		expect(allTokens(themed).length).toBe(tokens.length + 3);
+		expect(statics.length).toBeGreaterThan(0);
+		for (const token of statics) {
+			const theme = token.path[3];
+			expect(token.value.startsWith(`{primitive.color.${theme}.`), token.path.join('.')).toBe(true);
+			expect(tokenName(token)).toBe(`color-static-${token.path.slice(3).join('-')}`);
+		}
 	});
 
 	it('strips the export mode from primitive references', () => {
@@ -95,6 +94,7 @@ describe('normaliseTokens', () => {
 	it('drops the measure variables, which match the widths system.css works out', () => {
 		expect(tokens.filter((token) => token.path.includes('measure'))).toEqual([]);
 		for (const [breakpoint, typesets] of Object.entries(raw['semantic-typography'] ?? {})) {
+			if (isThemeMode(breakpoint)) continue;
 			for (const [typeset, roles] of Object.entries(typesets)) {
 				if (!roles.measure) continue;
 				const ref = tree.typography[breakpoint][typeset].body.md['font-size'].value;
