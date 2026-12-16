@@ -1,5 +1,5 @@
 ---
-id: '0004'
+id: '0005'
 title: A theme layer between semantic tokens and primitives
 status: open
 date: 2026-12-16
@@ -7,7 +7,7 @@ authors: [Chris Knight]
 reviewers: [James Scott-Brown]
 ---
 
-# RFC 0004 — Theme layer
+# RFC 0005 — Theme layer
 
 ## Summary
 
