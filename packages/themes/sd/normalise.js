@@ -134,7 +134,7 @@ const dropFigmaOnly = (tree) => {
   its theme with its own CSS overrides of the semantic tokens (ADR 0021).
   Dropped: semantic-color and semantic-typography modes named `{prefix}-*`.
   The theme's colours are kept: they are static (`static/mol/*` in every
-  colour mode, on primitives under `color/static/mol`), so a project's
+  colour mode, on primitives under `color/mol`), so a project's
   overrides can use them as semantic tokens.
 */
 export const PROJECT_THEME_PREFIXES = ['mol'];

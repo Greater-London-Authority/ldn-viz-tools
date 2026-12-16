@@ -19,7 +19,7 @@ pr_url: ''
 
 ## Context
 
-AI Early Action has to launch in the Mayor of London brand, and the system has no theme axis. Designers need to see the brand in Figma, so the library gains project theme modes: `mol-light` and `mol-dark` on `semantic-color`, `mol-base` to `mol-xl` on `semantic-typography`, and the brand colours as static semantic tokens (`static/mol/*`, on primitives under `color/static/mol`). The export carries every mode. The build drops the mode from colour token names, so `mol-light.text` would be emitted as a second `--color-text`. It also reads every typography mode as a breakpoint. Both break the build or its output.
+AI Early Action has to launch in the Mayor of London brand, and the system has no theme axis. Designers need to see the brand in Figma, so the library gains project theme modes: `mol-light` and `mol-dark` on `semantic-color`, `mol-base` to `mol-xl` on `semantic-typography`, and the brand colours as static semantic tokens (`static/mol/*`, on primitives under `color/mol`). The export carries every mode. The build drops the mode from colour token names, so `mol-light.text` would be emitted as a second `--color-text`. It also reads every typography mode as a breakpoint. Both break the build or its output.
 
 ## Decision
 
@@ -39,7 +39,7 @@ The modes are a Figma-only aid until the system has a theme layer (RFC 0004). Sk
 
 ## Consequences
 
-- Every output gains the `static/mol` colours (`--color-static-mol-*`, `--primitive-color-static-mol-*`, and `static.mol` in `colors.js`). Nothing else changes.
+- Every output gains the `static/mol` colours (`--color-static-mol-*`, `--primitive-color-mol-*`, and `static.mol` in `colors.js`). Nothing else changes.
 - Other projects see the `mol` modes in the Figma library but not in code. They can use the `static/mol` colours anywhere.
 - A new project theme needs its prefix added to `PROJECT_THEME_PREFIXES`.
 - Retire this ADR when RFC 0004's theme layer replaces the modes.

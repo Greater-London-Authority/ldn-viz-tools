@@ -50,10 +50,10 @@ describe('normaliseTokens', () => {
 		const withTheme = structuredClone(raw);
 		const black = {
 			type: 'color',
-			value: '{primitive.light-mode.color.static.mol.black}',
+			value: '{primitive.light-mode.color.mol.black}',
 			description: 'Mayor of London Black, the same in every mode.'
 		};
-		withTheme.primitive.color.static.mol = { black: { type: 'color', value: '#141414ff' } };
+		withTheme.primitive.color.mol = { black: { type: 'color', value: '#141414ff' } };
 		for (const mode of ['light-mode', 'dark-mode']) {
 			withTheme['semantic-color'][mode].static.mol = { black: structuredClone(black) };
 		}
@@ -68,10 +68,8 @@ describe('normaliseTokens', () => {
 		const themed = normaliseTokens(withTheme);
 		expect(Object.keys(themed.color).sort()).toEqual(['dark-mode', 'light-mode']);
 		expect(Object.keys(themed.typography)).toEqual(Object.keys(tree.typography));
-		expect(themed.color['light-mode'].static.mol.black.value).toBe(
-			'{primitive.color.static.mol.black}'
-		);
-		expect(isToken(resolvePath(themed, 'primitive.color.static.mol.black'))).toBe(true);
+		expect(themed.color['light-mode'].static.mol.black.value).toBe('{primitive.color.mol.black}');
+		expect(isToken(resolvePath(themed, 'primitive.color.mol.black'))).toBe(true);
 		expect(tokenName({ path: ['color', 'dark-mode', 'static', 'mol', 'black'] })).toBe(
 			'color-static-mol-black'
 		);
