@@ -164,6 +164,7 @@ Worked examples:
 - **Emitted names follow the naming grammar ([0002](./decisions/0002-token-naming-grammar.md)).** Colour modes move from the name to the selector. A trailing `default` is dropped from semantic tokens and kept on primitives.
 - **Filters select tokens by type and path. One transform sets units by path:** font weights are unitless, breakpoints are `px`, and other dimensions are `rem`.
 - **Tests check that every reference resolves, and that every emitted name is unique and follows the grammar.**
+- **Project theme modes are skipped ([0021](./decisions/0021-project-theme-modes.md)).** Colour and typography collection modes named for a project prefix (such as mol-light), and primitives under that prefix in the primitive colour group, are dropped before filtering. The prefixes are listed in `PROJECT_THEME_PREFIXES` in `sd/normalise.js`.
 
 ## [0014 — Distribution and outputs](./decisions/0014-distribution-and-outputs.md)
 

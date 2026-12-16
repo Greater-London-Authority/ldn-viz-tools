@@ -46,6 +46,21 @@ describe('normaliseTokens', () => {
 		expect(tree.color['light-mode'].text.value).toBe('{color.light-mode.palette.grey.900}');
 	});
 
+	it('drops project theme modes and their primitives', () => {
+		const withTheme = structuredClone(raw);
+		withTheme['semantic-color']['mol-light'] = structuredClone(raw['semantic-color']['light-mode']);
+		withTheme['semantic-color']['mol-dark'] = structuredClone(raw['semantic-color']['dark-mode']);
+		withTheme['semantic-typography']['mol-xl'] = structuredClone(raw['semantic-typography'].xl);
+		withTheme.primitive.color.mol = {
+			black: { type: 'color', value: '#141414', description: 'Mayor of London Black' }
+		};
+		const themed = normaliseTokens(withTheme);
+		expect(Object.keys(themed.color).sort()).toEqual(['dark-mode', 'light-mode']);
+		expect(Object.keys(themed.typography)).toEqual(Object.keys(tree.typography));
+		expect(themed.primitive.color.mol).toBeUndefined();
+		expect(allTokens(themed).length).toBe(tokens.length);
+	});
+
 	it('strips the export mode from primitive references', () => {
 		expect(
 			collectReferences(tree).filter(({ ref }) =>
