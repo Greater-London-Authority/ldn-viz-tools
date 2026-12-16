@@ -11,7 +11,7 @@ reviewers: [James Scott-Brown]
 
 ## Summary
 
-The system has two axes of variation: colour mode (light, dark) and breakpoint. It has no theme axis, so a second brand can only be added by multiplying modes inside the existing collections. AI Early Action did that for the Mayor of London brand (`mol-light`, `mol-dark` and `mol-base` to `mol-xl`), and the build has to skip those modes ([0021](../decisions/0021-project-theme-modes.md)).
+The system has two axes of variation: colour mode (light, dark) and breakpoint. It has no theme axis, so a second brand can only be added by multiplying modes inside the existing collections. AI Early Action did that for the Mayor of London brand (`mol-light`, `mol-dark` and `mol-base` to `mol-xl`, with the brand colours as `static/mol/*`), and the build has to skip those modes ([0021](../decisions/0021-project-theme-modes.md)).
 
 This RFC adds a **theme collection** between the semantic tokens and the primitives. It holds only what differs between brands: a small set of colour roles in light and dark versions, and the font families and weights. Semantic tokens point at it instead of straight at the palette. Theme, colour mode and breakpoint then become three independent choices, in Figma (one mode per collection on a frame) and in code (one attribute). The current look becomes the default theme, `lcd`, with unchanged values. The Mayor of London brand becomes the `mol` theme.
 
@@ -82,7 +82,7 @@ The work is planned together because the Figma structure, the pipeline and the n
 
 ## Workstream 5 — Migration of the `mol` modes
 
-- **The change.** The values in `mol-light`, `mol-dark` and `mol-base` to `mol-xl` move into the `mol` mode of `semantic-theme`. The `mol-*` modes are deleted, and the `color/mol/*` primitives stay as the values the theme points at.
+- **The change.** The values in `mol-light`, `mol-dark` and `mol-base` to `mol-xl` move into the `mol` mode of `semantic-theme`. The `mol-*` modes are deleted. The `static/mol/*` colours stay, and the `mol` theme points at them.
 - **Consumers.** AI Early Action replaces its hand-written theme CSS with `data-theme="mol"`, and keeps only what tokens can't do.
 - **ADRs this produces.** Retires [0021](../decisions/0021-project-theme-modes.md).
 
