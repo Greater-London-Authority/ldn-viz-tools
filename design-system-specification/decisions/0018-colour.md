@@ -10,7 +10,7 @@ breaking: false
 supersedes: []
 superseded-by: null
 amends: []
-amended-by: []
+amended-by: ['0021']
 spec: ['Colour', 'Chart and map colours']
 pr_url: ''
 ---

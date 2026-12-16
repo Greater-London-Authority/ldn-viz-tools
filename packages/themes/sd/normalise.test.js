@@ -46,19 +46,36 @@ describe('normaliseTokens', () => {
 		expect(tree.color['light-mode'].text.value).toBe('{color.light-mode.palette.grey.900}');
 	});
 
-	it('drops project theme modes and their primitives', () => {
+	it('drops project theme modes and keeps their static colours', () => {
 		const withTheme = structuredClone(raw);
-		withTheme['semantic-color']['mol-light'] = structuredClone(raw['semantic-color']['light-mode']);
-		withTheme['semantic-color']['mol-dark'] = structuredClone(raw['semantic-color']['dark-mode']);
-		withTheme['semantic-typography']['mol-xl'] = structuredClone(raw['semantic-typography'].xl);
-		withTheme.primitive.color.mol = {
-			black: { type: 'color', value: '#141414', description: 'Mayor of London Black' }
+		const black = {
+			type: 'color',
+			value: '{primitive.light-mode.color.static.mol.black}',
+			description: 'Mayor of London Black, the same in every mode.'
 		};
+		withTheme.primitive.color.static.mol = { black: { type: 'color', value: '#141414ff' } };
+		for (const mode of ['light-mode', 'dark-mode']) {
+			withTheme['semantic-color'][mode].static.mol = { black: structuredClone(black) };
+		}
+		withTheme['semantic-color']['mol-light'] = structuredClone(
+			withTheme['semantic-color']['light-mode']
+		);
+		withTheme['semantic-color']['mol-dark'] = structuredClone(
+			withTheme['semantic-color']['dark-mode']
+		);
+		withTheme['semantic-typography']['mol-xl'] = structuredClone(raw['semantic-typography'].xl);
+
 		const themed = normaliseTokens(withTheme);
 		expect(Object.keys(themed.color).sort()).toEqual(['dark-mode', 'light-mode']);
 		expect(Object.keys(themed.typography)).toEqual(Object.keys(tree.typography));
-		expect(themed.primitive.color.mol).toBeUndefined();
-		expect(allTokens(themed).length).toBe(tokens.length);
+		expect(themed.color['light-mode'].static.mol.black.value).toBe(
+			'{primitive.color.static.mol.black}'
+		);
+		expect(isToken(resolvePath(themed, 'primitive.color.static.mol.black'))).toBe(true);
+		expect(tokenName({ path: ['color', 'dark-mode', 'static', 'mol', 'black'] })).toBe(
+			'color-static-mol-black'
+		);
+		expect(allTokens(themed).length).toBe(tokens.length + 3);
 	});
 
 	it('strips the export mode from primitive references', () => {

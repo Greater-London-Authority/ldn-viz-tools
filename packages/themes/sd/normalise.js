@@ -131,9 +131,11 @@ const dropFigmaOnly = (tree) => {
   frame to them, but the build doesn't emit them: a colour mode would collide
   with light and dark (its name is dropped, so `mol-light.text` is --color-text
   again), and a typography mode would be read as a breakpoint. A project applies
-  its theme with its own CSS overrides of the semantic tokens (ADR 0013).
-  Dropped: semantic-color and semantic-typography modes named `{prefix}-*`, and
-  the primitives under `primitive.color.{prefix}`.
+  its theme with its own CSS overrides of the semantic tokens (ADR 0021).
+  Dropped: semantic-color and semantic-typography modes named `{prefix}-*`.
+  The theme's colours are kept: they are static (`static/mol/*` in every
+  colour mode, on primitives under `color/static/mol`), so a project's
+  overrides can use them as semantic tokens.
 */
 export const PROJECT_THEME_PREFIXES = ['mol'];
 
@@ -146,7 +148,6 @@ const dropProjectThemes = (tree) => {
 			if (isProjectTheme(mode)) delete tree[collection][mode];
 		}
 	}
-	for (const prefix of PROJECT_THEME_PREFIXES) delete tree.primitive?.color?.[prefix];
 	return tree;
 };
 
