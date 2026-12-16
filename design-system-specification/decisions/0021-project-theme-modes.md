@@ -27,13 +27,13 @@ AI Early Action has to launch in the Mayor of London brand, and the system has n
 - **A theme's colours are static semantic tokens: `static/{prefix}/{name}`**, the same in every mode, like `static/gla/{hue}`. They are emitted as `--color-static-{prefix}-{name}`. The theme's modes point at them, so code reaches the theme's colours without using primitives.
 - **A project applies its theme in its own CSS**, by overriding semantic tokens with the static theme colours, for example `--color-text: var(--color-static-mol-black)`.
 
-The modes are a Figma-only aid until the system has a theme layer (RFC 0004). Skipping the modes keeps every output except the new static colours identical to a library without them. The cost is that the project's theme CSS is written by hand from the same values, not generated.
+The modes are a Figma-only aid until the system has a theme layer (RFC 0005). Skipping the modes keeps every output except the new static colours identical to a library without them. The cost is that the project's theme CSS is written by hand from the same values, not generated.
 
 ## Options considered
 
 - **Skip the modes in the normaliser and emit the colours as static tokens** (chosen): one function and one test. The only new output is the `--color-static-mol-*` tokens.
 - **Drop the theme's primitives too:** no new output, but a project could then only reach the colours through primitives, which components and projects must not use.
-- **Emit the modes as theme selectors:** this is the real fix, but it needs a theme layer in the token structure first (RFC 0004).
+- **Emit the modes as theme selectors:** this is the real fix, but it needs a theme layer in the token structure first (RFC 0005).
 - **Keep project modes out of the library:** designers can't see the brand, because the team's Figma plan doesn't show extended collections.
 - **Don't export while the modes exist:** this fails silently the first time someone forgets.
 
@@ -42,4 +42,4 @@ The modes are a Figma-only aid until the system has a theme layer (RFC 0004). Sk
 - Every output gains the `static/mol` colours (`--color-static-mol-*`, `--primitive-color-mol-*`, and `static.mol` in `colors.js`). Nothing else changes.
 - Other projects see the `mol` modes in the Figma library but not in code. They can use the `static/mol` colours anywhere.
 - A new project theme needs its prefix added to `PROJECT_THEME_PREFIXES`.
-- Retire this ADR when RFC 0004's theme layer replaces the modes.
+- Retire this ADR when RFC 0005's theme layer replaces the modes.
