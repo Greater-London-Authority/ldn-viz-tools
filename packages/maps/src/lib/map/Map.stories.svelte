@@ -120,7 +120,9 @@
 
 	import * as darkStyle from '../themes/os_dark.json';
 	import * as darkGreyMutedStyle from '../themes/os_dark_grey_muted_buildings.json';
+	import * as plainDarkStyle from '../themes/os_dark_plain.json';
 	import * as greyStyle from '../themes/os_greyscale.json';
+	import * as plainLightStyle from '../themes/os_light_plain.json';
 
 	import loadTestLayers from '../loadTestLayers';
 	import type { MapLibreStyle } from './types';
@@ -210,6 +212,38 @@ It uses the Ordnance Survey's [OS_VTS_3857_Dark.json](https://github.com/Ordnanc
 				whenMapLoads={loadTestLayers}
 				lightStyle={null}
 				darkStyle={castAsMapLibreStyle(darkStyle)}
+				options={{
+					transformRequest: appendOSKeyToUrl(OS_KEY)
+				}}
+			/>
+		</div>
+	{/snippet}
+</Story>
+
+<!-- Remove the basemap style for use cases which don't require it -->
+<Story name="Plain Dark OS Basemap">
+	{#snippet template()}
+		<div class="h-[100dvh] w-[100dvw]">
+			<Map
+				whenMapLoads={loadTestLayers}
+				lightStyle={null}
+				darkStyle={castAsMapLibreStyle(plainDarkStyle)}
+				options={{
+					transformRequest: appendOSKeyToUrl(OS_KEY)
+				}}
+			/>
+		</div>
+	{/snippet}
+</Story>
+
+<!-- Remove the basemap style for use cases which don't require it -->
+<Story name="Plain Light OS Basemap">
+	{#snippet template()}
+		<div class="h-[100dvh] w-[100dvw]">
+			<Map
+				whenMapLoads={loadTestLayers}
+				lightStyle={castAsMapLibreStyle(plainLightStyle)}
+				darkStyle={null}
 				options={{
 					transformRequest: appendOSKeyToUrl(OS_KEY)
 				}}
