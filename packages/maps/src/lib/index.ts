@@ -65,7 +65,11 @@ export * from './themes/animations';
 export * from './themes/bounds';
 export {
 	theme_os_dark,
-	theme_os_dark_grey_muted_buildings, theme_os_dark_plain, theme_os_greyscale, theme_os_light_plain, theme_os_light_vts
+	theme_os_dark_grey_muted_buildings,
+	theme_os_dark_plain,
+	theme_os_greyscale,
+	theme_os_light_plain,
+	theme_os_light_vts
 };
 
 import * as theme_os_dark from './themes/os_dark.json';
@@ -74,4 +78,3 @@ import * as theme_os_dark_plain from './themes/os_dark_plain.json';
 import * as theme_os_greyscale from './themes/os_greyscale.json';
 import * as theme_os_light_plain from './themes/os_light_plain.json';
 import * as theme_os_light_vts from './themes/os_light_vts.json';
-
