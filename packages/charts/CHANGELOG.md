@@ -1,5 +1,11 @@
 # ldn-viz-tools-charts
 
+## 11.0.2
+
+### Patch Changes
+
+- 4ec39d8: FIXED: when `autoDodgeLabels` is `true`, end-of-line labels are spaced by the number of lines each one wraps to, so labels wrapped by `labelLineWidth` no longer overlap. Labels that fit on one line are spaced 16px apart, as before.
+
 ## 11.0.1
 
 ### Patch Changes
