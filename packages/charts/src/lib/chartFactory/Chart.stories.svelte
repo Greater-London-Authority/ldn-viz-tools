@@ -220,6 +220,36 @@
 		{ xd: new Date('2024-01-01'), b: 'London', y: 0.1 }
 	];
 
+	// Illustrative data: four series whose lines end close together, with names of different
+	// lengths so that their end-of-line labels wrap onto different numbers of lines.
+	const wrappedLabelSeries: { b: string; start: number; end: number }[] = [
+		{ b: 'London', start: 0.24, end: 0.31 },
+		{ b: 'Inner London boroughs', start: 0.28, end: 0.32 },
+		{ b: 'Outer London boroughs excluding the City of London', start: 0.21, end: 0.3 },
+		{ b: 'England', start: 0.26, end: 0.29 }
+	];
+
+	const wrappedLabelData: ChartDataRow[] = wrappedLabelSeries.flatMap(({ b, start, end }) =>
+		Array.from({ length: 10 }, (_, k) => ({
+			xd: new Date(`${2015 + k}-01-01`),
+			b,
+			y: start + ((end - start) * k) / 9
+		}))
+	);
+
+	const wrappedLabelOptions: ChartOptions = {
+		chartType: 'line',
+		type: 'date',
+		ytickformat: '.0%',
+		tooltipFormatValue: '.1%',
+		timeperiod_type: 'Annual',
+		includeZero: true,
+		insetRight: 130,
+		insetLeft: 40,
+		autoDodgeLabels: true,
+		labelLineWidth: 8
+	};
+
 	const { Story } = defineMeta({
 		title: 'Charts/Components/ChartFactory',
 		component: Chart,
@@ -263,6 +293,20 @@
 
 <!-- A line chart (`chartType: 'line'`), with a label at the end of each line. -->
 <Story name="Default" />
+
+<!-- With `autoDodgeLabels: true`, end-of-line labels that would overlap are pushed apart vertically. Each label gets as much room as the number of lines it wraps to, so this example sets `labelLineWidth` to make the longer series names wrap onto two or more lines. -->
+<Story
+	name="Auto Dodged Wrapped Labels"
+	args={{
+		title: 'Auto-dodged end-of-line labels',
+		subTitle: 'Illustrative data, 2015 to 2024',
+		source: 'Illustrative data',
+		note: undefined,
+		dataset: 'auto_dodge_example',
+		data: wrappedLabelData,
+		options: wrappedLabelOptions
+	}}
+/>
 
 <!-- `chartType: 'lineChartWithLineStyles'` draws each value of `z2` with a different line style. This example also uses `extraMarks` to label the line styles. -->
 <Story
