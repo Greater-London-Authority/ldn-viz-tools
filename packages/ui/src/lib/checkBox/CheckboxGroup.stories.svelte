@@ -114,6 +114,39 @@
 	{/snippet}
 </Story>
 
+<!--
+ You should generally use the default `vertical` orientation, but there is also an alternative `horizontal` orientation
+ that is intended for specific uses such as a row of filter controls (not for use in forms).
+-->
+<Story name="Horizontal">
+	{#snippet template(args)}
+		<CheckboxGroup
+			{...args}
+			bind:selectedOptions
+			label="Transport method"
+			orientation="horizontal"
+		/>
+		<p class="mt-4 text-color-text-muted">
+			selectedOptions: {JSON.stringify(selectedOptions)}
+		</p>
+	{/snippet}
+</Story>
+
+<Story name="Horizontal without Select all">
+	{#snippet template(args)}
+		<CheckboxGroup
+			{...args}
+			bind:selectedOptions
+			label="Transport method"
+			orientation="horizontal"
+			hideSelectAll
+		/>
+		<p class="mt-4 text-color-text-muted">
+			selectedOptions: {JSON.stringify(selectedOptions)}
+		</p>
+	{/snippet}
+</Story>
+
 <Story name="Externally updated">
 	{#snippet template(args)}
 		<Button onclick={() => (selectedOptions = ['bus', 'train'])}>Select bus and train!</Button>
