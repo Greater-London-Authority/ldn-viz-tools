@@ -4,6 +4,7 @@ import {
 	collectReferences,
 	isToken,
 	normaliseTokens,
+	PROJECT_THEME_PREFIXES,
 	resolvePath,
 	tokenName
 } from './normalise.js';
@@ -18,6 +19,9 @@ const allTokens = (node, path = []) =>
 		: Object.entries(node).flatMap(([key, child]) => allTokens(child, [...path, key]));
 
 const tokens = allTokens(tree);
+
+const isThemeMode = (mode) =>
+	PROJECT_THEME_PREFIXES.some((prefix) => mode.startsWith(`${prefix}-`));
 
 const CATEGORIES = [
 	'color',
@@ -46,6 +50,31 @@ describe('normaliseTokens', () => {
 		expect(tree.color['light-mode'].text.value).toBe('{color.light-mode.palette.grey.900}');
 	});
 
+	it('drops project theme modes and keeps their static colours', () => {
+		const withoutThemes = structuredClone(raw);
+		for (const collection of ['semantic-color', 'semantic-typography']) {
+			for (const mode of Object.keys(withoutThemes[collection])) {
+				if (isThemeMode(mode)) delete withoutThemes[collection][mode];
+			}
+		}
+		const paths = (list) => list.map((token) => token.path.join('.'));
+		expect(paths(allTokens(normaliseTokens(withoutThemes)))).toEqual(paths(tokens));
+		expect(Object.keys(tree.typography).filter(isThemeMode)).toEqual([]);
+
+		const statics = tokens.filter(
+			(token) =>
+				token.path[0] === 'color' &&
+				token.path[2] === 'static' &&
+				PROJECT_THEME_PREFIXES.includes(token.path[3])
+		);
+		expect(statics.length).toBeGreaterThan(0);
+		for (const token of statics) {
+			const theme = token.path[3];
+			expect(token.value.startsWith(`{primitive.color.${theme}.`), token.path.join('.')).toBe(true);
+			expect(tokenName(token)).toBe(`color-static-${token.path.slice(3).join('-')}`);
+		}
+	});
+
 	it('strips the export mode from primitive references', () => {
 		expect(
 			collectReferences(tree).filter(({ ref }) =>
@@ -65,6 +94,7 @@ describe('normaliseTokens', () => {
 	it('drops the measure variables, which match the widths system.css works out', () => {
 		expect(tokens.filter((token) => token.path.includes('measure'))).toEqual([]);
 		for (const [breakpoint, typesets] of Object.entries(raw['semantic-typography'] ?? {})) {
+			if (isThemeMode(breakpoint)) continue;
 			for (const [typeset, roles] of Object.entries(typesets)) {
 				if (!roles.measure) continue;
 				const ref = tree.typography[breakpoint][typeset].body.md['font-size'].value;

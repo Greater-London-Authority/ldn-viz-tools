@@ -164,6 +164,7 @@ Worked examples:
 - **Emitted names follow the naming grammar ([0002](./decisions/0002-token-naming-grammar.md)).** Colour modes move from the name to the selector. A trailing `default` is dropped from semantic tokens and kept on primitives.
 - **Filters select tokens by type and path. One transform sets units by path:** font weights are unitless, breakpoints are `px`, and other dimensions are `rem`.
 - **Tests check that every reference resolves, and that every emitted name is unique and follows the grammar.**
+- **Project theme modes are skipped ([0021](./decisions/0021-project-theme-modes.md)).** Colour and typography collection modes named for a project prefix (such as mol-light) are dropped before filtering. The theme's colours stay, as static semantic tokens. The prefixes are listed in `PROJECT_THEME_PREFIXES` in `sd/normalise.js`.
 
 ## [0014 — Distribution and outputs](./decisions/0014-distribution-and-outputs.md)
 
@@ -206,7 +207,7 @@ Amends [0005](./decisions/0005-flow.md).
 - **Canvas and surface have the same value.** Elevation sets a surface apart from the canvas, and `--color-surface-muted` sets a region apart inside a surface.
 - **Interactive tokens are chosen by intent, then emphasis, then state:** `--color-interactive-{intent}[-muted][-{state}]`.
 - **Text and icons on a filled control use `--color-inverse-text`**, except on `primary`, which uses `--color-static-white`. Disabled text uses `--color-interactive-disabled`, and a disabled fill `--color-interactive-disabled-muted`.
-- **`static` colours don't change with the mode:** `--color-static-white`, `--color-static-black`, `--color-static-brand` and `--color-static-gla-{hue}`.
+- **`static` colours don't change with the mode:** `--color-static-white`, `--color-static-black`, `--color-static-brand`, `--color-static-gla-{hue}`, and a theme's colours as `--color-static-{theme}-{name}` ([0021](./decisions/0021-project-theme-modes.md)).
 
 ## [0019 — Accessibility](./decisions/0019-accessibility.md)
 

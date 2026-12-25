@@ -126,15 +126,42 @@ const dropFigmaOnly = (tree) => {
 	return tree;
 };
 
+/*
+  Project theme modes live in the Figma library so that designers can switch a
+  frame to them, but the build doesn't emit them: a colour mode would collide
+  with light and dark (its name is dropped, so `mol-light.text` is --color-text
+  again), and a typography mode would be read as a breakpoint. A project applies
+  its theme with its own CSS overrides of the semantic tokens (ADR 0021).
+  Dropped: semantic-color and semantic-typography modes named `{prefix}-*`.
+  The theme's colours are kept: they are static (`static/mol/*` in every
+  colour mode, on primitives under `color/mol`), so a project's
+  overrides can use them as semantic tokens.
+*/
+export const PROJECT_THEME_PREFIXES = ['mol'];
+
+const isProjectTheme = (key) =>
+	PROJECT_THEME_PREFIXES.some((prefix) => key.startsWith(`${prefix}-`));
+
+const dropProjectThemes = (tree) => {
+	for (const collection of ['color', 'typography']) {
+		for (const mode of Object.keys(tree[collection] ?? {})) {
+			if (isProjectTheme(mode)) delete tree[collection][mode];
+		}
+	}
+	return tree;
+};
+
 export const normaliseTokens = (json) => {
 	const primitiveKeys = new Set(Object.keys(json.primitive ?? {}).map(kebab));
 
-	return dropFigmaOnly(
-		Object.fromEntries(
-			Object.entries(json).map(([collection, tree]) => [
-				normaliseCollection(collection),
-				normaliseTree(tree, primitiveKeys)
-			])
+	return dropProjectThemes(
+		dropFigmaOnly(
+			Object.fromEntries(
+				Object.entries(json).map(([collection, tree]) => [
+					normaliseCollection(collection),
+					normaliseTree(tree, primitiveKeys)
+				])
+			)
 		)
 	);
 };

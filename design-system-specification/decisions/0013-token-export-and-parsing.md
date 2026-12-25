@@ -10,7 +10,7 @@ breaking: true
 supersedes: []
 superseded-by: null
 amends: ['0001']
-amended-by: []
+amended-by: ['0021']
 spec: ['Design tokens', 'Token naming grammar']
 pr_url: ''
 ---
